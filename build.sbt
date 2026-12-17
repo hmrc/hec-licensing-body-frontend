@@ -12,11 +12,13 @@ lazy val it = project
   .dependsOn(microservice % "test->test") // the "test->test" allows reusing test code and test dependencies
   .settings(
     scalaVersion := "3.3.6",
-    libraryDependencies ++= AppDependencies.itDependencies,
+    libraryDependencies ++= AppDependencies.itDependencies)
     excludeDependencies ++= Seq(
-      ExclusionRule("com.rabbitmq", "amqp-client")
-    ),
-  )
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler")
+    )
+
 
 lazy val scoverageSettings =
   Seq(
