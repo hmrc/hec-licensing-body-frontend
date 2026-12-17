@@ -13,7 +13,9 @@ lazy val it = project
   .settings(
     scalaVersion := "3.3.6",
     libraryDependencies ++= AppDependencies.itDependencies,
-    excludeDependencies += ExclusionRule("org.lz4", "lz4-java")
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client")
+    ),
   )
 
 lazy val scoverageSettings =
